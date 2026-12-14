@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: HMAC key-equivalence and pad-separation exact frontier, trailing-zero fibers, long key equals digest key (formal)",
+  "claim": "Contribution.result (core Lean, imports []): for HMAC over any hash function H, block length B, and inner/outer pads ip/op of length B, the MAC depends on the key only through the preprocessed block K0, and the fibers of preprocessing are classified exactly. Short keys (length at most B) have equal K0 iff they agree at every block position with zero extension; equivalently the longer of two equivalent short keys is exactly the shorter plus trailing zero bits, so distinct keys can be exactly equivalent (witnessed). A long key (length above B) with digest length at most B has exactly the same K0 as its own digest used as a key, while short keys are never hashed: the hash/no-hash threshold is sharp at block length (witnessed by a hash and key where the long regime genuinely differs from padding). The inner and outer key blocks K0 xor ip and K0 xor op coincide iff ip = op, for every key block: pad separation holds for all keys exactly when the pads differ and collapses for all keys when they are equal.",
+  "novelty": "Three-gate sweep 2026-12-14: 356 credited slugs on research, 336 bricks in the live index, 667 open PR titles plus GitHub code/issue search: hmac/nmac/mac appear nowhere on the track. Companion-construction work so far is sponge framing/tree-mode/key-commitment; this is the first HMAC result and the first exact classification of its key-equivalence fibers and pad-separation threshold, rather than an advantage bound for a fixed hash.",
+  "prior_art": [
+    {
+      "reference": "H. Krawczyk, M. Bellare, R. Canetti, RFC 2104: HMAC: Keyed-Hashing for Message Authentication, 1997",
+      "relationship": "Defines K0 preprocessing and ipad/opad; states no exact key-equivalence fiber classification, trailing-zero law, long-key-equals-digest-key law, or pad-separation iff."
+    },
+    {
+      "reference": "M. Bellare, New proofs for NMAC and HMAC: security without collision-resistance, CRYPTO 2006",
+      "relationship": "PRF security reductions for NMAC/HMAC; does not classify when distinct keys give identical MACs for every message and hash."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1119, exact key-commitment frontier of a keyed sponge MAC",
+      "relationship": "Key commitment for keyed sponge MACs (key count vs capacity); different construction and different question from HMAC preprocessing fibers."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1259, exact KMAC-style sponge input framing frontier",
+      "relationship": "Sponge input framing injectivity; no HMAC key preprocessing or pad separation."
+    }
+  ],
+  "research_direction": "Summit T2 (Keccak/sponge): T2.5 companion MAC constructions, HMAC key-equivalence and pad-separation exact frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://www.rfc-editor.org/rfc/rfc2104",
+        "title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication",
+        "authors": [
+          "Hugo Krawczyk",
+          "Mihir Bellare",
+          "Ran Canetti"
+        ],
+        "relationship": "Source of the K0 preprocessing and ipad/opad construction whose key-equivalence fibers and separation threshold are classified exactly here.",
+        "priority_evidence": "Original sources: Krawczyk, Bellare and Canetti, RFC 2104, HMAC: Keyed-Hashing for Message Authentication (1997), defining K0 preprocessing (hash long keys, zero-pad to block length) and ipad/opad separation; M. Bellare, New proofs for NMAC and HMAC, CRYPTO 2006. Priority/novelty sweep 2026-12-14: 356 credited slugs on the pq-theory research branch, 336 indexed bricks, 667 open PR titles, and GitHub code/issue search contain no hmac/nmac result; MAC-adjacent work is keyed-sponge/KMAC framing only."
+      }
+    ],
+    "discovery_basis": "Three-gate sweep 2026-12-14 (credited slugs, bricks index, open/merged PR search) found HMAC/NMAC entirely absent while sponge companion constructions are active; key-equivalence fibers are the foundational exact classification for the construction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t25-hmac-key-equivalence-pad-separation-frontier.json",
+    "reproduce": "Core Lean 4.36.0, imports []: extract artifact source and run lean --trust=0; exit 0, #print axioms Contribution.result gives propext, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Designed the bit-level HMAC preprocessing model, proved the short-key trailing-zero fiber law, long-key-equals-digest-key equivalence with sharp threshold witnesses, and the pad-separation iff; verified locally with exact axioms."
+  },
+  "limitations": "Bit-level abstraction: bytes are modeled as bit lists and pads as arbitrary block-length lists (concrete 0x36/0x5c byte repetition not used); the hash is an arbitrary function, so the classification is exactly the preprocessing/separation structure and makes no PRF-security claim. Long-key equivalence assumes digest length at most block length, as in deployed HMAC."
+}
