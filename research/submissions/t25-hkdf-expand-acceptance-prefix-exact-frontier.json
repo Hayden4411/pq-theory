@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: HKDF-SHA-256 expand acceptance and prefix exact frontier, 255-block ceiling at 8160 bytes (formal)",
+  "claim": "For the pinned EthLib HKDF-SHA-256 (EthLib.Cryptography.Hash.Hkdf at EthLib 7e6e4b91), Contribution.result classifies every expand/hkdf call exactly. HASH_LEN is 32 and extract always returns 32 bytes. expand prk info length rejects with keyTooShort prk.size iff prk.size < 32 (the key check has precedence), rejects with outputTooLong length iff 32 <= prk.size and 8160 < length, and otherwise succeeds with exactly the first length bytes of the block stream expandBlocks prk info empty 1 ((length+31)/32), of size exactly length. The block count (length+31)/32 is at most 255 iff length <= 8160 = 255*32, and equals 255 iff 8128 < length <= 8160, so the single-octet counter never wraps and the ceiling is sharp: a 32-byte prk expands to 8160 bytes successfully and 8161 is rejected. The output is prefix-stable: for l <= l', a successful expand to l bytes is exactly the first l bytes of a successful expand to l' bytes under the same prk and info. Full hkdf (extract then expand) never rejects for a short key, rejects with outputTooLong iff length > 8160, and otherwise returns the same truncated block stream of size exactly length.",
+  "novelty": "New structural family for this track: the exact acceptance/prefix frontier of HKDF-Expand over the pinned EthLib definitions. Swept 2026-12-15: 410 credited research-branch slugs, 692 open and 922 closed (436 merged) PR titles, and GitHub issue/PR search for hkdf, expandBlocks, keyTooShort, outputTooLong and kdf on MuncleUscles/pq-theory all returned 0; hkdf/kdf are absent from every gate. Nearest neighbours are the HMAC key-equivalence frontier (#1508, the component MAC, no expand acceptance or prefix law) and sponge/duplex advantage frontiers (ideal-permutation query bounds, not the pinned HKDF block-stream semantics). The result is not a parameter slice: it is the complete three-regime classification with error precedence, the sharp 255-block/8160-byte ceiling with attainment on both sides, and the prefix-stability law for all lengths.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1508, HMAC key-equivalence and pad-separation exact frontier",
+      "relationship": "Classifies the component MAC's key preprocessing fibers. It states nothing about HKDF-Expand acceptance, the 255-block ceiling, counter range, or prefix stability of the block stream classified here."
+    },
+    {
+      "reference": "RFC 5869, HMAC-based Extract-and-Expand Key Derivation Function (HKDF), Sections 2.2-2.3",
+      "relationship": "Defines extract/expand and the L <= 255*HashLen bound. It does not formalize the pinned EthLib error precedence, the exact iff acceptance regimes, or the prefix law proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory sponge/duplex advantage frontiers (e.g. credited sponge capacity and duplex records)",
+      "relationship": "Ideal-model distinguishing-advantage bounds for sponge constructions. Here the object is the concrete pinned HKDF implementation semantics: which inputs are accepted, with which error, and how outputs at different lengths relate."
+    }
+  ],
+  "research_direction": "Summit T2.5 companion KDF constructions: HKDF-SHA-256 expand acceptance, 255-block ceiling and prefix exact frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://www.rfc-editor.org/rfc/rfc5869",
+        "title": "RFC 5869: HMAC-based Extract-and-Expand Key Derivation Function (HKDF)",
+        "authors": [
+          "Hugo Krawczyk",
+          "Pasi Eronen"
+        ],
+        "relationship": "Defines HKDF-Extract and HKDF-Expand, the 255*HashLen output bound and the single-octet block counter.",
+        "priority_evidence": "RFC 5869 Section 2.3: N = ceil(L/HashLen), L <= 255*HashLen, T(i) = HMAC-Hash(PRK, T(i-1) | info | i) with i a single octet; the pinned EthLib Hkdf module implements exactly this over HMAC-SHA-256."
+      },
+      {
+        "reference": "https://www.rfc-editor.org/rfc/rfc2104",
+        "title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication",
+        "authors": [
+          "Hugo Krawczyk",
+          "Mihir Bellare",
+          "Ran Canetti"
+        ],
+        "relationship": "Defines the HMAC-SHA-256 component whose 32-byte output fixes HASH_LEN and the extract size.",
+        "priority_evidence": "HMAC output length equals the hash output length; for SHA-256 HashLen is 32 bytes, giving the 255*32 = 8160 byte expand ceiling."
+      }
+    ],
+    "discovery_basis": "HKDF/KDF is absent from this track's credited, open, merged and search records (swept 2026-12-15), while its component HMAC and sponge/duplex neighbours are present. The pinned EthLib expand definition has two ordered rejection checks and a truncated deterministic block stream; unfolding it gives a complete three-regime iff classification, the block count (length+31)/32 crosses 255 exactly past 8160 bytes, and block-stream prefix-stability in the count yields the output prefix law, so the frontier is exact at every length."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t25-hkdf-expand-acceptance-prefix-exact-frontier.json",
+    "reproduce": "Extract artifact source, prepend the bundle import EthLib.Cryptography.Hash.Hkdf, run lake env lean --trust=0 in the pinned EthLib tree; exit code 0 and #print axioms Contribution.result gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the HKDF-Expand three-regime acceptance classification over the pinned EthLib Hkdf definitions, the sharp 255-block/8160-byte ceiling with attainment, the block-stream prefix-stability lemma and output prefix law, the full-hkdf error classification, and verified locally with exact axioms."
+  },
+  "limitations": "This classifies the pinned implementation's acceptance, error precedence, output size and prefix relation only; it makes no pseudorandomness or security claim about HKDF/HMAC, and does not classify info/prk separation (distinct inputs may still collide through HMAC). Byte-level counter values inside blocks are used only through the block count bound 255."
+}
