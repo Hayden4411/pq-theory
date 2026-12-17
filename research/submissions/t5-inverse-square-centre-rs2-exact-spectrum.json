@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: inverse-square centre x^-2 vs RS(q-1,2) exact agreement spectrum, list (q-1)(q-5)/6 at agreement 3 (formal)",
+  "claim": "For a finite field F of characteristic not 2 or 3 with q = |F| >= 5, and a pinned CompPoly Reed-Solomon domain D (CompPoly.ReedSolomon.Domain) whose nodes are exactly the nonzero elements of F, Contribution.result gives the complete agreement spectrum of the dimension-2 code CompPoly.ReedSolomon.encode D against the inverse-square centre x |-> (x^2)^-1. Every codeword agrees with the centre in at most 3 positions. The numbers of messages at agreements 3, 2, 1, 0 are exactly (q-1)(q-5)/6, 3(q-1)/2, (q-1)^2/2 and (q+1)(2q+1)/6 respectively (stated multiplied out as 6*N3 = (q-1)(q-5), 2*N2 = 3(q-1), 2*N1 = (q-1)^2, 6*N0 = (q+1)(2q+1)). The proof identifies codewords with lines u+v*x through the pinned messagePoly/encode definitions, bounds agreement by the roots of the cubic v*x^3+u*x^2-1, and determines the spectrum from the first three factorial moments: a line through two centre points is unique, and three distinct centre points x,y,z are collinear exactly when xy+yz+zx = 0, which happens for exactly (q-1)(q-5) ordered triples because the third point is forced to -xy/(x+y) and y must avoid -x, -x/2 and -2x.",
+  "novelty": "This is a Summit T5 Reed-Solomon proximity result: it computes the exact list sizes at every agreement level for a concrete centre against the pinned CompPoly dimension-2 encoder on the punctured domain, rather than a generic bound. The quantitative obstacle is the top level: agreement 3 is one past the dimension, so the list is governed by collinear triples of centre points, and the collinearity condition xy+yz+zx = 0 forces a rigid exclusion pattern (y avoiding -x, -x/2, -2x, using characteristic not 2 or 3) that makes the ordered-triple count exactly (q-1)(q-5). The full spectrum then follows from the three factorial moments, giving closed forms at all four levels. Swept 2026-12-17: 493 credited research-branch slugs, 2103 PR titles (437 open, 521 merged), the 1136-brick index, and GitHub search for inverse-square / invSq centre (0 hits); the nearest records are the x^-1 centre spectra, which have a different collinearity condition and spectrum.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #665 (merged), inverse centre x^-1 vs RS(q,2) exact agreement spectrum",
+      "relationship": "Same dimension and punctured-domain shape but centre x^-1: agreement is governed by a quadratic and collinearity of three centre points has a different condition and counts. It states nothing about the x^-2 centre, its cubic v*x^3+u*x^2-1, or the (q-1)(q-5)/6 top list proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #925 (merged), inverse centre spectrum for RS(q,3)",
+      "relationship": "Dimension-3 code against x^-1; its agreement-3 list formula coincides numerically but the code, centre, agreement cap (4) and remaining spectrum differ from the dimension-2 inverse-square spectrum here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #672 (merged), quartic centre x^4 vs RS(q,3) top-two-level spectrum",
+      "relationship": "A monomial centre one degree past the dimension, where the top list is counted by sum-zero root sets. Here the centre is rational of degree -2 and the top list is counted by the xy+yz+zx = 0 collinearity condition instead."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact agreement spectra and list sizes for concrete centres against pinned CompPoly encoders",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly",
+        "title": "CompPoly: Reed-Solomon encoder (CompPoly.Univariate.ReedSolomon)",
+        "authors": [
+          "Juan Conejero"
+        ],
+        "relationship": "Pinned library supplying Domain, messagePoly and encode, the top-level declarations this result is anchored to.",
+        "priority_evidence": "CompPoly.Univariate.ReedSolomon defines Domain as a nodup array of evaluation points, messagePoly from a coefficient vector, and encode evaluating the message polynomial on the domain; the result quantifies over exactly these declarations."
+      },
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction whose dimension-2 punctured instance is analysed here.",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; agreement of a codeword with a centre word is the proximity quantity computed exactly here."
+      }
+    ],
+    "discovery_basis": "Centre-spectrum records on this track cover x^-1 (RS(q,2) and RS(q,3)), monomial, trace, norm and Frobenius centres; the inverse-square centre x^-2 against RS(q-1,2) does not appear in the 493 credited slugs, 2103 PR titles, 1136-brick index or GitHub search swept 2026-12-17, and its collinearity condition xy+yz+zx = 0 yields a closed-form spectrum at every level."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-inverse-square-centre-rs2-exact-spectrum.json",
+    "reproduce": "Extract artifact source, prepend import Init and the artifact imports, wrap in a fresh namespace, run lake env lean --trust=0 in the pinned EthLib tree (CompPoly/Mathlib packages); exit code 0 and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the inverse-square centre agreement-spectrum proof over the pinned CompPoly Reed-Solomon encoder: cubic agreement cap, unique line through two centre points, xy+yz+zx collinearity criterion, ordered-triple count (q-1)(q-5), three factorial moments, and the exact four-level spectrum; verified locally with exact axioms."
+  },
+  "limitations": "Characteristic 2 and 3 are excluded (the three forbidden values -x, -x/2, -2x collide there and the spectrum changes), q >= 5 is assumed, the domain must consist of exactly the nonzero field elements, and the dimension is exactly 2. This is an exact centre spectrum at agreement at most 3; it makes no Johnson-regime, capacity, or general list-decoding claim."
+}
