@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: triple-sine centre x/(x^2+3x+1) vs RS(n,2) exact agreement spectrum, all characteristics (formal)",
+  "claim": "For every finite field F with q = |F|, Contribution.result gives the complete agreement spectrum of the dimension-2 Reed-Solomon code RS(n,2) of affine lines u+v*x on the domain E = {x : x*x+3*x+1 != 0} of size n = q-s, where s = #{a : a^2+3*a+1 = 0} in {0,1,2} counts the poles in F (a double pole a = 1 in characteristic 5), against the triple-sine centre x |-> x/(x*x+3*x+1), with no characteristic or field-size restriction. The Lean statement is fully inlined through a bound denominator g = fun x => x*x+x+x+x+1: it quantifies over E, the agreement-count function f with f(l) = #{x in E : l.1+l.2*x = x/g(x)}, q = |F|, n = |E|, and the single correction k = 3*b+2*c with b = #{a in E : a*a = 1} and c = #{a in E : a*a*a = 3*a+3}. Every line agrees with the centre in at most 3 positions, and the numbers N3, N2, N1, N0 of lines at agreements 3, 2, 1, 0 satisfy exactly 6*N3+4*n = n*n+1+k, 2*N2+1+k = 3*n, 2*N1+n*(n+2) = 2*n*q+1+k and 6*(N0+n*q)+1+k = 6*q*q+2*n*n+n. The proof caps agreement by the cubic v*X^3+(u+3*v)*X^2+(3*u+v-1)*X+u and uses the first three factorial moments: three distinct centre points x, y, z are collinear exactly when x*y*z = (x+y+z)+3, the forced third point (x+y+3)/(x*y-1) always lies back in E since its denominator norm factors as (x^2+3*x+1)(y^2+3*y+1)/(x*y-1)^2, and the three pairwise disjoint degeneracy loci x*y = 1, y*(x^2-1) = 2*x+3, x*(y^2-1) = 2*y+3 contribute exactly k = 3*b+2*c.",
+  "novelty": "Summit T5 Reed-Solomon proximity: exact list sizes at every agreement level for a concrete centre against RS(n,2) with n = q-s, rather than a generic bound. The quantitative obstacle is the top level, one past the dimension: the list is governed by collinear triples, and for this triple-sine centre the poles have discriminant 5 (double pole a = 1 in characteristic 5), collinearity is x*y*z = (x+y+z)+3 with the sign pattern of the cyclotomic identity but constant 3, and the correction k = 3*b+2*c comes from the tangent map a |-> (2*a+3)/(a^2-1), undefined exactly at the b points a^2 = 1 and fixed exactly at the c points a^3-3*a-3 = 0; the two loci are disjoint inside E because their overlap forces the characteristic-5 pole a = 1. That single k propagates through all four levels, characteristic-free once n and k are carried. Swept 2026-12-24: 790 research-branch submission slugs and 790 artifact slugs (no triple/bronze/metallic centre), all 3,533 pq-theory PR titles (the only x/(x^2+...) centres are sine, cyclotomic, hyperbolic-sine and the open golden-sine; no 3x+1 title) and code search for the centre formula (0 hits); no triple-sine spectrum record.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #3161 (merged, credited 900), hyperbolic-sine centre x/(x^2-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Poles +-1 always in F, collinearity x*y*z = -(x+y+z) with no constant term, tangent map -2*a/(a^2+1) fixed at a = 0 or a^2 = -3. Here the poles are discriminant-5 conjugates present only when x^2+3*x+1 splits, collinearity is x*y*z = (x+y+z)+3, the tangent map is (2*a+3)/(a^2-1) fixed at a^3-3*a-3 = 0, and n = q-s varies with the splitting; a different centre, domain and correction."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3541 (merged, credited 475), golden-sine centre x/(x^2+x-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Golden denominator discriminant 5 with constant term -1, collinearity x*y*z = -(x+y+z)-1, correction from a^2 = -1 and a^3+3*a+1 = 0. Here the denominator is x^2+3*x+1 with constant term +1, collinearity has the opposite sign pattern x*y*z = (x+y+z)+3, and the correction is from a^2 = 1 and a^3-3*a-3 = 0; a different centre and census, disclosed as the nearest own prior submission."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3703 (closed, merit-rejected 0), silver-sine centre x/(x^2+2x-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Silver denominator discriminant 8, collinearity x*y*z = -(x+y+z)-2, correction from a^2 = -1 and a^3+3*a+2 = 0, held locally as the first reserve for this slot. Here the denominator is x^2+3*x+1 (discriminant 5), the collinearity, tangent map (2*a+3)/(a^2-1) and correction loci are different; an independent second reserve, disclosed so the two are not conflated."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2939 (merged, credited 900), cyclotomic centre x/(x^2+x+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Poles at primitive cube roots of unity (discriminant -3), collinearity x*y*z = x+y+z+1, correction from a^2 = 1 and a^3 = 3*a+1. Here the denominator is x^2+3*x+1 (discriminant 5), collinearity is x*y*z = (x+y+z)+3, and c counts a^3 = 3*a+3; the centres coincide only in characteristic 2, where x^2+3*x+1 = x^2+x+1, disclosed in limitations."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2741 (merged, credited 475), sine centre x/(x^2+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Poles at square roots of -1, collinearity x*y*z = x+y+z, correction from a^2 = 1 and a = 0 or a^2 = 3. Here the poles are discriminant-5 conjugates, collinearity carries the extra +3, and c counts the cubic a^3-3*a-3 = 0; the centres coincide only in characteristic 3, where x^2+3*x+1 = x^2+1, disclosed in limitations."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2698 (merged, credited 900), two-pole centre x^-1+(x-1)^-1 vs RS(q-2,2) exact agreement spectrum",
+      "relationship": "Two simple poles at 0 and 1, domain size fixed q-2, reciprocal collinearity with square- and cube-root corrections. The triple-sine centre is regular at 0, its pole count s in {0,1,2} depends on discriminant-5 splitting, and collinearity is x*y*z = (x+y+z)+3 with correction k = 3*b+2*c."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3077 (closed), golden centre 1/(x^2+x-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Constant numerator 1 on the golden domain: pairwise-product collinearity type, centre never zero. Here the numerator is x over x^2+3*x+1, the centre is zero at 0, collinearity is the triple-product identity x*y*z = (x+y+z)+3, the forced third point is (x+y+3)/(x*y-1), and the correction is k = 3*b+2*c; a different centre, identity and census."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3045 (closed), split-Cauchy centre 1/(x^2-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Reciprocal centre on {x : x^2 != 1} with pairwise-product collinearity. Here the centre is x/(x^2+3*x+1) on the discriminant-5-punctured domain, zero at 0, with triple-product collinearity x*y*z = (x+y+z)+3 and tangent-locus correction k = 3*b+2*c."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact agreement spectra and list sizes for concrete centres against RS(n,2)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction whose dimension-2 instance on the domain {x : x^2+3*x+1 != 0} is analysed here.",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; agreement of a codeword with a centre word is the proximity quantity computed exactly here."
+      }
+    ],
+    "discovery_basis": "Centre-spectrum records on this track (two-pole, sine, cyclotomic, hyperbolic-sine and golden-sine centres) plus the triple-sine collinearity identity: three distinct points of x/(x^2+3*x+1) are collinear exactly when x*y*z = (x+y+z)+3, and the forced third point (x+y+3)/(x*y-1) always lies back in the domain since its denominator norm factors as (x^2+3*x+1)(y^2+3*y+1)/(x*y-1)^2, so the factorial-moment census closes with the single correction k = 3*b+2*c."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-triple-sine-centre-rs2-exact-spectrum.json",
+    "reproduce": "Extract artifact source, prepend import Init and the artifact imports (Mathlib only), wrap in a fresh namespace, run lake env lean --trust=0 in the pinned Mathlib tree; exit code 0 and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the triple-sine-centre agreement-spectrum proof: cubic agreement cap, unique line through two centre points, collinearity criterion x*y*z = (x+y+z)+3, forced third point (x+y+3)/(x*y-1) staying in the domain via the (x^2+3*x+1)(y^2+3*y+1) denominator-norm factorisation, three pairwise disjoint degeneracy loci giving k = 3*b+2*c with b counting a^2 = 1 and c counting a^3-3*a-3 = 0 inside the domain (overlap only at the characteristic-5 pole), and the exact four-level spectrum in every characteristic; verified locally with exact axioms."
+  },
+  "limitations": "The dimension is exactly 2 and the domain is exactly {x : x*x+3*x+1 != 0} of size n = q-s; the spectrum is stated through n and the single correction k = 3*b+2*c rather than split into closed forms by discriminant-5 splitting, the splitting of a^2 = 1 and a^3-3*a-3 = 0, and characteristic (in characteristic 2 the denominator equals x^2+x+1, so the centre coincides with the cyclotomic centre there, and in characteristic 3 it equals x^2+1, the sine centre). This is an exact centre spectrum at agreement at most 3; it makes no Johnson-regime, capacity, or general list-decoding claim and does not treat higher dimensions."
+}
