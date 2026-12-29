@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: linear-split-Cauchy centre x+1/(x^2-x) vs RS(n,2) exact agreement spectrum, all characteristics (formal)",
+  "claim": "For every finite field F with q = |F|, Contribution.result gives the complete agreement spectrum of the dimension-2 Reed-Solomon code RS(n,2) of affine lines u+v*x on the domain E = {x : x*x-x != 0} = F \\ {0,1} of size n = q-2, against the linear-split-Cauchy centre x |-> x + 1/(x*x-x), with no characteristic or field-size restriction. The Lean statement is fully inlined through a bound denominator g = fun x => x*x-x: it quantifies over E, the agreement-count function f with f(l) = #{x in E : l.1+l.2*x = x + 1/g(x)}, the level-count function c with c(m) = #{l : f(l) = m}, q = |F|, n = |E|, and the single correction k = 3*e+2*t with e = #{a in E : a+a = 1} and t = #{a in E : 3*a*a-3*a+1 = 0}. Every line agrees with the centre in at most 3 positions, and the numbers c(3), c(2), c(1), c(0) of lines at agreements 3, 2, 1, 0 satisfy exactly 6*c(3)+4*n = n*n+k, 2*c(2)+k = 3*n, 2*c(1)+n*(n+2) = 2*n*q+k and 6*(c(0)+n*q)+k = 6*q*q+2*n*n+n. Agreement is capped by the cubic (v-1)*X^3+(u-v+1)*X^2-u*X-1, nonzero because its constant term is -1; by the first three factorial moments, three distinct centre points x, y, z are collinear exactly when x+y+z = 1+(x*y+y*z+z*x), the forced third point (1+x*y-x-y)/(1-x-y) automatically lies back in E (it is 0 only if (x-1)*(y-1) = 0 and 1 only if x*y = 0), and the pairwise disjoint degeneracy loci x+y = 1, x^2+2*x*y-2*x-y+1 = 0 and y^2+2*x*y-x-2*y+1 = 0 contribute exactly k = 3*e+2*t (generically e = 1; in characteristic 2, e = 0 and t = 0, so k = 0).",
+  "novelty": "Summit T5 Reed-Solomon proximity: exact list sizes at every agreement level for a concrete centre against RS(n,2), rather than a generic bound. The quantitative obstacle is the top level, one past the dimension: the list is governed by collinear triples. This centre is a degree-3 rational map with two simple poles at 0 and 1 and linear growth at infinity, structurally different from the credited degree-2 centres (sine, cyclotomic, Eisenstein, golden family: one quadratic denominator, bounded at infinity) and from the quadratic-reciprocal centre x^2+1/x (one pole, quadratic growth): no affine input/output change moves a pole or changes the growth degree, so it is not affine-equivalent to any of them, and it is not a sine/golden parameter variant. Collinearity is the symmetric condition x+y+z = 1+(x*y+y*z+z*x), equivalently the cubic (v-1)*X^3+(u-v+1)*X^2-u*X-1 has x, y, z as roots with elementary symmetric sums obeying e1 = 1+e2. The correction k = 3*e+2*t comes from the locus x+y = 1, counted by a |-> 1-a missing exactly the e midpoints a+a = 1, and the two tangent loci counted by a |-> -(a-1)^2/(a+a-1), undefined exactly at those midpoints and fixed exactly at the t points 3*a^2-3*a+1 = 0; the three loci are pairwise disjoint inside E because each overlap forces x*(1-x) = 0 or y*(1-y) = 0, and k propagates through all four levels. Swept 2026-12-29: research tree (1,150 submission slugs, linear-split-cauchy and cauchy 0), GitHub PR search for the centre formula and name (no same centre; nearest split-Cauchy 1/(x^2-1) #3045 closed unmerged, quadratic-reciprocal x^2+1/x #2179 closed unmerged), code search x^2-x 0 files.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #3045 (closed, unmerged), split-Cauchy centre 1/(x^2-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Degree-2 centre with split poles at 1 and -1 and no growth at infinity. Here the centre x+1/(x^2-x) is degree 3 with poles at 0 and 1 and linear growth; collinearity x+y+z = 1+(x*y+y*z+z*x), correction k = 3*e+2*t from midpoint and tangent loci, not the split-Cauchy spectrum."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2179 (closed, unmerged), quadratic-reciprocal centre x^2+1/x vs RS(q,2) exact frontier, agreement 3 iff resonant triple uvw = -1",
+      "relationship": "One pole at 0 with quadratic growth, collinearity x*y*z = -1. Here two poles at 0 and 1 with linear growth, collinearity x+y+z = 1+(x*y+y*z+z*x); affine changes preserve pole count and growth degree, so the centres are not affine-equivalent, and this gives the full four-level spectrum."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3828 (closed, unmerged), linear-plus-inverse-square centre x+1/x^2 vs RS dimension two exact agreement frontier at three positions",
+      "relationship": "Linear growth but a single double pole at 0. Here the pole divisor is two simple poles 0 and 1, the agreement cubic is (v-1)*X^3+(u-v+1)*X^2-u*X-1 with constant term -1, and the exact spectrum correction is k = 3*e+2*t."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4113 (merged, credited 650), Eisenstein centre 1/(x^2+x+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Constant numerator over an irreducible quadratic denominator, degree 2, bounded at infinity. Here degree 3 with split poles 0 and 1 and linear growth; collinearity and correction loci are different in kind, not a denominator parameter change."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2741 (merged, credited 475), sine centre x/(x^2+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Sine centre, degree 2, collinearity x*y*z = x+y+z. Here x+1/(x^2-x) has two rational poles and linear growth, collinearity x+y+z = 1+(x*y+y*z+z*x); not a sine parameter variant (that family saturated: silver/triple merit rejected)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3161 (merged, credited 900), hyperbolic-sine centre x/(x^2-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Numerator x over split poles 1 and -1, degree 2, collinearity x*y*z = -(x+y+z). Here poles 0 and 1 plus a linear term make a degree-3 map; the forced third point (1+x*y-x-y)/(1-x-y) and tangent map -(a-1)^2/(a+a-1) have no hyperbolic-sine analogue."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4415 (merged, credited 475), cubic-inverse centre x^3+1/x vs RS(n,3) exact agreement spectrum",
+      "relationship": "Dimension 3 against a degree-4 centre, agreement cap 4. Here dimension 2 against the degree-3 centre x+1/(x^2-x), agreement cap 3, with correction k = 3*e+2*t; different ladder rung and centre structure."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4501 (open, in judging), shifted-golden centre (x-1)/(x^2+x-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Own in-flight degree-2 golden-denominator centre. This reserve is the structurally different successor: degree-3, poles 0 and 1, linear growth, collinearity x+y+z = 1+(x*y+y*z+z*x), so it does not repeat the golden/sine family if that slot frees."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact agreement spectra and list sizes for concrete centres against RS(n,2)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction whose dimension-2 instance on the domain {x : x^2-x != 0} is analysed here.",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; agreement of a codeword with a centre word is the proximity quantity computed exactly here."
+      }
+    ],
+    "discovery_basis": "Centre-spectrum template from credited Summit T5 RS(n,2) centres (sine/cyclotomic/Eisenstein), with a new degree-3 centre x+1/(x^2-x) chosen for its two simple poles and linear growth; collinearity x+y+z = 1+(x*y+y*z+z*x) and the correction k = 3*e+2*t derived by hand and checked by brute force over prime fields p = 2..31 before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-linear-split-cauchy-centre-rs2-exact-spectrum.json",
+    "reproduce": "Extract artifact source, prepend import Init and the artifact imports (Mathlib only), wrap in a fresh namespace, run lake env lean --trust=0 in the pinned Mathlib tree; exit code 0 and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the linear-split-Cauchy-centre proof: cubic cap via constant term -1, unique line through two centre points, collinearity x+y+z = 1+(x*y+y*z+z*x) by divided differences, forced third point (1+x*y-x-y)/(1-x-y) automatically in the domain, three pairwise disjoint degeneracy loci giving k = 3*e+2*t, exact four-level spectrum in every characteristic; verified locally, exact axioms."
+  },
+  "limitations": "Dimension exactly 2, domain exactly {x : x*x-x != 0} = F \\ {0,1}, n = q-2 in every characteristic (poles 0 and 1 never collide); spectrum is given as exact linear relations among c(3), c(2), c(1), c(0) with correction k = 3*e+2*t, where e = #{a : a+a = 1} is 0 in characteristic 2 and 1 otherwise and t = #{a : 3*a*a-3*a+1 = 0} depends on the splitting of that quadratic; no claim for dimension 3 or other centres."
+}
