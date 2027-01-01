@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: interleaved cubic-nonic (x^3,x^9) vs RS(q,2)^2 exact joint spectrum, char-3 explosion (formal)",
+  "claim": "For every finite field F with q=|F|, Contribution.result gives the exact joint agreement spectrum of the interleaved Reed-Solomon code RS(q,2)^2 (pairs of affine lines l1,l2 on the full domain F) against the received pair (x^3,x^9). Writing k(l1,l2)=#{x : l1(x)=x^3 and l2(x)=x^9} and c_i=#{line pairs : k=i}, every pair has k<=3, so c_i=0 for i>=4, and 6*c_3 is exactly q*(q-1) in characteristic 3, while in characteristic not 3 it is (q-1) times 2 if a primitive cube root of unity exists in characteristic 2, 5 if one exists in characteristic not 2, 0 if none exists in characteristic 2, and 3 if none exists in characteristic not 2. The remaining levels are exact in all characteristics: 2*c_2+6*c_3=q*(q-1) and c_1+q*q=q*q*q+q+3*c_3, with c_0=q^4-c_1-c_2-c_3 from the q^4 line pairs. Thus the joint list at agreement 3 has size q*(q-1)/6 in characteristic 3, 5*(q-1)/6 when a primitive cube root of unity exists outside characteristic 2, (q-1)/3 in characteristic 2 with a primitive cube root, (q-1)/2 in odd characteristic without one, and 0 in characteristic 2 without one. The proof classifies joint triples {a,b,c} by a+b+c=0 together with characteristic 3, a*b*c=0, or a^2+a*b+b^2=0: antipodal triples {0,a,-a} and cube-root orbits {a,w*a,w^2*a} outside characteristic 3, and every sum-zero triple in characteristic 3.",
+  "novelty": "Summit T5 interleaved Reed-Solomon proximity: exact joint list sizes at every agreement level for the monomial pair (x^3,x^9), not a centre spectrum and not list recovery. The quantitative obstacle is the second divided difference of x^9 on a joint triple {a,b,c}: the cubic row forces a+b+c=0, and then the nonic row forces 3*e2^2*e3=0 for the elementary symmetric functions e2,e3 of the triple, i.e. characteristic 3, or e3=0, or e2=0. Outside characteristic 3 the top joint level is therefore the disjoint union of two different families, antipodal triples {0,a,-a} and cube-root orbits {a,w*a,w^2*a}, giving 6*c_3=5*(q-1) when both occur; in characteristic 3 the factor 3 annihilates the obstruction and c_3 explodes from O(q) to q*(q-1)/6, every sum-zero triple occurring. No credited interleaved record has this union-plus-explosion: cubic-quintic and cubic-septic have only antipodal top triples, cubic-quartic only cube-root orbits, and the open cubic-sextic and quartic-quintic records have different top-level mechanisms.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #4904 (merged, own, credited 475), interleaved cubic-quintic (x^3,x^5) vs RS(q,2)^2 exact joint agreement spectrum",
+      "relationship": "Closest credited own record: joint triples are exactly antipodal {0,a,-a}, 2*c_3=q-1 in odd characteristic and c_3=0 in characteristic 2. Here the second row is x^9, the divided-difference obstruction is 3*e2^2*e3=0, top triples also include cube-root orbits, and characteristic 3 gives c_3=q*(q-1)/6 instead of O(q)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4994 (merged, own, credited 475), interleaved cubic-septic (x^3,x^7) vs RS(q,2)^2 exact joint spectrum, char-2 list explosion",
+      "relationship": "Own credited record with a characteristic explosion, but in characteristic 2 and with antipodal top triples only. Here the explosion is in characteristic 3, driven by the factor 3 in 3*e2^2*e3, and outside characteristic 3 the top level is a union of antipodal and cube-root-orbit families with 6*c_3 up to 5*(q-1)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3654 (merged), interleaved cubic/quartic centre (x^3,x^4) vs RS dimension two exact joint-agreement frontier at three positions",
+      "relationship": "Merged interleaved record whose top triples are cube-root orbits {a,w*a,w^2*a} only. Here x^9 adds the antipodal family {0,a,-a} disjoint from the orbits and the characteristic-3 explosion to all sum-zero triples; every c_3 formula differs."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4998 (open), interleaved cubic-sextic (x^3,x^6) vs RS(q,2)^2 joint frontier, joint three iff constant lines over cube-root orbits",
+      "relationship": "Open competitor record: second row x^6=(x^3)^2, top joint agreement only for constant lines over cube-root orbits. Here the second row is x^9=(x^3)^3, top line pairs are generally nonconstant secants over antipodal or orbit triples, and the full spectrum c_1,c_2,c_3 is exact including characteristic 3."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #5029 (merged), interleaved quartic-quintic (x^4,x^5) vs RS(q,2)^2 exact joint spectrum with gap at three",
+      "relationship": "Merged competitor record with consecutive degrees 4,5 and a gap at joint agreement 3. Here degrees 3,9 have no gap: joint agreement 3 is the top level, its size is given by a five-case characteristic/cube-root formula, and characteristic 3 makes it quadratic in q."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #5025 (merged, own, credited 225), three-parent list recovery {0,x,x^2} vs RS(q,2) exact hit spectrum",
+      "relationship": "Own credited list-recovery record: one line against width-3 input lists. Here two lines against the interleaved pair (x^3,x^9); the counted objects, top-level families, and characteristic-3 behaviour are different, and no input-list claim is made."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #5056 (closed, own, merit-rejected 0), width-2 list recovery {x,x^2} vs RS(q,2) exact hit spectrum",
+      "relationship": "Own in-judging list-recovery record with parents {x,x^2} and hit levels up to 3 plus the identity parent. Here interleaved joint agreement of line pairs against (x^3,x^9) is at most 3 with no full-agreement parent, and c_3 is governed by antipodal/orbit triples and characteristic 3."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4469 (closed, unmerged), interleaved x^5/x^6/x^9 rows vs RS dimension three, joint agreement 5 iff e1=e2=e3=e5=0",
+      "relationship": "Three rows in dimension 3 where x^9 appears with joint agreement 5 characterised by symmetric-function vanishing. Here two rows (x^3,x^9) in dimension 2, joint agreement at most 3, and the exact spectrum is computed; the governing identity is 3*e2^2*e3=0 on sum-zero triples."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: interleaved RS(q,2)^2 joint agreement spectra and exact joint list sizes",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction; here two interleaved RS(q,2) rows on the full field are tested against the received pair (x^3,x^9).",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; interleaving stacks two such rows and joint agreement counts positions where both rows match."
+      }
+    ],
+    "discovery_basis": "Secant analysis: a joint triple {a,b,c} for (x^3,x^9) satisfies a+b+c=0 from the cubic row slope identity, and the nonic second divided difference on a sum-zero triple is 3*e2^2*e3, so characteristic 3, a*b*c=0, or a^2+a*b+b^2=0. Counting ordered triples in each case (antipodal, cube-root orbit, or all sum-zero triples in characteristic 3) gives 6*c_3, and the first two joint-agreement moments then determine c_2 and c_1 exactly."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-interleaved-cubic-nonic-joint-rs2-spectrum.json",
+    "reproduce": "Extract artifact source, prepend import Init and the artifact imports (Mathlib only), wrap in a fresh namespace, run lake env lean --trust=0 in the pinned Mathlib tree; exit code 0 and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the interleaved cubic-nonic joint-spectrum proof: joint agreement at most 3, triple classification via 3*e2^2*e3=0 into antipodal and cube-root-orbit families with characteristic-3 explosion, ordered-triple counting in all characteristic/cube-root cases, and the first two agreement moments determining c_1 and c_2."
+  },
+  "limitations": "Full domain F and dimension 2 only, for the specific received pair (x^3,x^9). The root statement encodes k<=3, the exact 6*c_3 characteristic/cube-root formula, and the two moment equations determining c_2 and c_1; c_0 follows from the q^4 line pairs and c_i=0 for i>=4 from k<=3. The triple classification is proved in the source as an internal spec/classification lemma. No claim is made for higher dimension, punctured domains, or other received pairs."
+}
