@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: diagonal-pole-square centre y/(x+y)^2 vs affine plane code exact spectrum, two-diagonal resonance (formal)",
+  "claim": "For every finite field F with q=|F|>3 and (2:F)!=0, Contribution.result gives the exact agreement spectrum of the affine plane code (planes a+b*x+c*y, the RM(1,2) code over F^2) against the diagonal-pole-square centre w(x,y)=y/(x+y)^2 on its domain x+y!=0: for each plane let k be its number of agreements with w and c_i the number of planes with k=i. Then 2*c_{q-3}=(q-1)^3, 2*c_{q-1}=q^2*(q+1), c_{2q-3}=(q-1)^2 and 2*c_{3q-3}=q-1 exactly. The four counts sum to q^3, so no other agreement level occurs: there is a gap from q-1 to 2q-3 and the top level 3q-3 is attained by exactly (q-1)/2 planes. Mechanism: shearing to diagonals s=x+y, on each diagonal s!=0 the agreement equation is linear in x with coefficient (b-c)*s^2+1; special diagonals exist iff -(b-c) is a nonzero square, in which case there are exactly two, s=+-s0, and each special diagonal contributes either 0 or q agreements according to the resonance a*s+c*s^2=1, while every non-special diagonal contributes exactly 1. The top level is the double resonance a=0, b=0 with c a nonzero square.",
+  "novelty": "Summit T5 affine-plane (RM(1,2)) proximity against a squared diagonal pole centre y/(x+y)^2, a centre not in the credited, open or merged records found: the diagonal-pole centre 1/(x+y) record is closed unmerged with a four-value spectrum from a single quadratic in s, and the quadratic-over-linear x^2/y and cubic-over-quadratic x^3/y^2 pole centres have their pole on a coordinate axis. Here the pole is the diagonal x+y=0 squared, so after shearing, the coefficient (b-c)*s^2+1 vanishes on two opposite diagonals exactly when -(b-c) is a nonzero square; the spectrum is governed by the square class of b-c and by two independent resonance lines a*s+c*s^2=1 at s=+-s0, giving the half-integer level counts 2*c_{q-3}=(q-1)^3 and 2*c_{3q-3}=q-1, the gap q-1 to 2q-3, and top planes a=b=0 with c a nonzero square. This is not a centre-spectrum template in one variable, not interleaving, and not list recovery: the counted objects are planes over F^2 and the mechanism is two-diagonal resonance.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #5111 (closed, own, merit rejected 2027-01-01), width-3 list recovery {0,1,x} vs RS(q,2) exact hit spectrum",
+      "relationship": "Own most recent record, list recovery against lines, rejected on merit. Here affine planes over F^2 against a pole centre; counted objects and mechanism are different."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #5080 (merged, own, credited 150), interleaved quartic-sextic (x^4,x^6) vs RS(q,3)^2 exact joint spectrum",
+      "relationship": "Most recent own credited record, interleaved joint spectrum. Here single-word plane proximity with diagonal resonance, no interleaving."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4939 (closed, not merged), diagonal-pole centre 1/(x+y) vs affine plane exact frontier, four-value spectrum",
+      "relationship": "Closest centre: same diagonal pole but unsquared and with numerator 1. Squaring the pole and numerator y changes the per-diagonal equation to coefficient (b-c)*s^2+1 with two special diagonals and square-class strata; no level count coincides."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4818 (closed, not merged), quadratic-over-linear pole centre x^2/y vs affine plane exact frontier, seven-value spectrum",
+      "relationship": "Coordinate-axis pole centre. Here the pole is diagonal and squared, and the strata are governed by the square class of b-c rather than axis vanishing orders."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4882 (merged), cubic-over-quadratic pole centre x^3/y^2 vs affine plane exact frontier, nine-value spectrum",
+      "relationship": "Merged axis-pole record with nine values. Here four values with half-integer counts from two opposite special diagonals; centre, domain and resonance equations differ."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #5083 (closed, not merged), cubic centre x^2*y vs affine-linear RM(1,2) code exact six-value spectrum",
+      "relationship": "Polynomial centre against the same plane code. Here a rational centre with a pole diagonal removed from the domain, giving levels q-3 and 3q-3 that a polynomial centre does not produce."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #5071 (open), norm-pole centre x*y^2/(x^2+y^2) vs affine plane exact frontier, ten-value spectrum",
+      "relationship": "Open norm-pole plane record. Here the denominator is (x+y)^2, the special set is two diagonals, and the spectrum has four values; no overlap in counted strata."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #5014 (open), ternary quadratic centre x*y+z^2 vs affine code exact spectrum {q^2-q,q^2,q^2+q}",
+      "relationship": "Open three-variable affine-code record. Here two variables, rational diagonal-pole centre, and square-class/resonance strata."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: affine plane / RM(1,2) code agreement spectra against rational pole centres",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction; the affine plane code here is its two-variable degree-at-most-1 (RM(1,2)) analogue, planes a+b*x+c*y evaluated on F^2, tested against the centre y/(x+y)^2 on the domain x+y!=0.",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; agreement of an evaluated plane with a centre word on F^2 is the proximity quantity computed exactly here."
+      }
+    ],
+    "discovery_basis": "Shear analysis of the diagonal pole: with s=x+y and x as the diagonal coordinate, a plane a+b*x+c*y becomes a+(b-c)*x+c*s and the centre becomes (s-x)/s^2, so on each diagonal s!=0 agreement is the linear equation ((b-c)*s^2+1)*x=s-(a+c*s)*s^2. Special diagonals s with (b-c)*s^2+1=0 exist iff -(b-c) is a nonzero square, exactly two of them s=+-s0 in odd characteristic, each contributing q agreements iff the resonance a*s+c*s^2=1 holds and 0 otherwise; the two resonance conditions are independent lines in (a,c), giving (q-1)^2, 2q-2 and 1 planes per special slope class at resonance counts 0, 1 and 2, and 2*|{B!=0 : -B square}|=q-1 closes the census. Searched 2027-01-01 against credited slugs, open/merged PR titles and code search for diagonal-pole-square / y/(x+y)^2: no same-centre record; closest are the closed unmerged 1/(x+y) diagonal-pole and axis-pole plane records listed in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-diagonal-pole-square-centre-plane-spectrum.json",
+    "reproduce": "Extract artifact source, prepend import Init and the artifact imports (Mathlib only), wrap in a fresh namespace, run lake env lean --trust=0 in the pinned Mathlib tree; exit code 0 and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the diagonal-pole-square plane-spectrum proof: shear to diagonals s=x+y, per-diagonal linear agreement equation with coefficient (b-c)*s^2+1, square-class count 2*|{B!=0:-B square}|=q-1, two-diagonal resonance counts (q-1)^2/2q-2/1 in (a,c), and assembly of the four exact level counts."
+  },
+  "limitations": "Odd characteristic only ((2:F)!=0 is a root hypothesis; in characteristic 2 the two special diagonals coalesce and the spectrum differs), q>3, domain x+y!=0 only, and planes of degree at most 1 in two variables. The root statement encodes agreement by the multiplied equation (a+b*x+c*y)*(x+y)^2=y together with x+y!=0, which is equivalent to a+b*x+c*y=y/(x+y)^2 on the domain. The four level counts are stated doubled where they are half-integers in q; that no other level occurs follows because the counts sum to q^3. No claim is made in characteristic 2 or for other centres, degrees, or domains."
+}
