@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: width-3 list recovery {0,1,x} vs RS(q,2) exact hit spectrum, three parent lines and cliff (formal)",
+  "claim": "For every finite field F with q=|F|>3, Contribution.result gives the exact hit spectrum of width-3 list recovery against RS(q,2): for each line f(t)=u+v*t on the full domain F, let k(u,v)=#{x : f(x) in {0,1,x}} and c_i=#{lines : k=i}. Then c_3=(q-2)^2, c_2=3q-5, c_1=q-2 and c_q=3 exactly, in every characteristic. Since (q-2)^2+(3q-5)+(q-2)+3=q^2, every line is accounted for: c_0=0 (every line hits the width-3 lists somewhere), no line has 4<=k<q (an agreement cliff from 3 straight to q), and the only full-hit lines are the three parents f=0, f=1 and f=x. The mechanism is the three branch points alpha=-u/v (f=0), beta=(1-u)/v (f=1), gamma=u/(1-v) (f(x)=x) for v not in {0,1}: alpha=beta is impossible, alpha=gamma iff u=0 and beta=gamma iff u+v=1, so k=3 iff u!=0 and u+v!=1, giving (q-2) choices of slope times (q-2) choices of intercept; the boundary strata v=1, u=0, u+v=1 give c_2=3q-5 and the non-parent constants give c_1=q-2.",
+  "novelty": "Summit T5 Reed-Solomon list recovery at width 3, the first exact hit spectrum in this record family beyond the credited width-2 lists {0,x^2} and the three-parent width-2 lists {0,x,x^2}: here each input list has three entries {0,1,x}, so a line has three branch points alpha,beta,gamma whose pairwise collisions are governed by the two independent conditions u=0 and u+v=1. That collision pattern is what makes the top non-parent level quadratic, c_3=(q-2)^2, forces c_0=0 (a covering statement: no line avoids all width-3 lists), and creates the cliff 3 to q with exactly the three parent lines at full agreement. No credited or open record found has width-3 input lists or this three-branch collision spectrum; the zero-error kl+1 record decides list recovery from few points but counts no spectrum, and the two-parent records fix two parents rather than width-3 lists at every position.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #5080 (merged, own, credited 150), interleaved quartic-sextic (x^4,x^6) vs RS(q,3)^2 exact joint spectrum",
+      "relationship": "Most recent own credited record, interleaved dimension-3 joint spectrum. Here single-line width-3 list recovery; counted objects, branch-collision mechanism and cliff are different."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #5025 (merged, own, credited 225), three-parent list recovery {0,x,x^2} vs RS(q,2) exact hit spectrum",
+      "relationship": "Closest credited list-recovery record: width-2 lists with three parents and agreement-5 cliff. Here lists have width 3 ({0,1,x}), the top non-parent level is 3 with c_3=(q-2)^2, and c_0=0."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4956 (merged, own, credited 150), width-2 list recovery {0,x^2} vs RS(q,2) exact hit spectrum",
+      "relationship": "Credited width-2 record with two branch equations. Here a third list entry adds the gamma branch and the u+v=1 collision stratum, changing every level count."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #5056 (closed, own, merit-rejected 0), width-2 list recovery {x,x^2} vs RS(q,2) exact hit spectrum",
+      "relationship": "Own merit-rejected width-2 variant. This record is not another width-2 list choice: width is 3, with covering c_0=0 and three full-hit parents."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #5031 (merged), zero-error RS list recovery with lists of size l decided on kl+1 points",
+      "relationship": "General list-recovery decision bound for arbitrary list size. It counts no hit spectrum; here the exact level counts for width-3 lists {0,1,x} against lines are computed in all characteristics."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3544 (merged), two-parent list recovery at n=2d, 6 or 8 solutions by characteristic",
+      "relationship": "Two-parent list recovery counting solutions at a fixed agreement. Here width-3 lists at every domain point and the full spectrum over all lines."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3741 (open), two-parent list recovery at n=2d in characteristic 2, maximum 2^(r+2)",
+      "relationship": "Open two-parent characteristic-2 record. Here all characteristics, width-3 lists, no two-parent restriction; no overlap in counted objects."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4994 (merged, own, credited 475), interleaved cubic-septic (x^3,x^7) vs RS(q,2)^2 exact joint spectrum",
+      "relationship": "Credited interleaved record. Here list recovery rather than interleaving: one line against three-entry lists, with branch-point collisions replacing joint agreement quadruples."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: list recovery hit spectra and exact list sizes by agreement level",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction; here RS(q,2) lines on the full field are tested against width-3 input lists {0,1,x} in the list-recovery model.",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; the list-recovery hit count of a line against per-position input lists is built directly on that evaluation model."
+      }
+    ],
+    "discovery_basis": "Branch-point collision analysis: for a line f(t)=u+v*t against the width-3 list {0,1,x}, the three branch points are alpha=-u/v, beta=(1-u)/v and gamma=u/(1-v) when v is neither 0 nor 1; alpha and beta never collide, alpha=gamma iff u=0 and beta=gamma iff u+v=1, giving the exact hit spectrum c_3=(q-2)^2, c_2=3q-5, c_1=q-2 and c_q=3 with covering c_0=0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-list-recovery-width-three-01x-rs2-spectrum.json",
+    "reproduce": "Extract artifact source, prepend import Init and the artifact imports (Mathlib only), wrap in a fresh namespace, run lake env lean --trust=0 in the pinned Mathlib tree; exit code 0 and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the width-3 list-recovery exact-spectrum proof: three-branch-point classification alpha/beta/gamma with collisions u=0 and u+v=1, boundary strata counts c_2=3q-5 and c_1=q-2, top level c_3=(q-2)^2, and the three parent lines as the only full-hit lines."
+  },
+  "limitations": "Full domain F, dimension 2 (lines), width-3 lists {0,1,x} only, and q>3 (for q<=3 the lists collapse onto the whole domain and the level counts merge). The root statement encodes c_3, c_2, c_1 and c_q exactly; c_0=0 and the cliff 4<=k<q empty follow because the four counts sum to q^2, the total number of lines. No claim is made for other list families, widths, dimensions, or punctured domains."
+}
